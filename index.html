@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🌟 Rekenpret voor Kids! 🌟</title>
+    <title>🦓 Zippo's Avontuur - Rekenspel</title>
     <style>
         * {
             margin: 0;
@@ -13,138 +13,672 @@
 
         body {
             font-family: 'Comic Sans MS', 'Chalkboard', cursive;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-            overflow-x: hidden;
+            overflow: hidden;
+            background: #1a1a2e;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            color: #fff;
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        .score-board {
-            display: flex;
-            gap: 30px;
-            margin-bottom: 20px;
-        }
-
-        .score-item {
-            background: rgba(255,255,255,0.9);
-            padding: 15px 25px;
-            border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            text-align: center;
-        }
-
-        .score-item span {
-            display: block;
-            font-size: 1rem;
-            color: #666;
-        }
-
-        .score-item .value {
-            font-size: 2rem;
-            color: #ff6b6b;
-            font-weight: bold;
-        }
-
-        .stars-container {
-            display: flex;
-            gap: 5px;
+        /* ============ SCENE CONTAINER ============ */
+        .scene {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
             justify-content: center;
-            margin-top: 5px;
+            align-items: center;
+            flex-direction: column;
         }
 
-        .star {
+        .scene.active {
+            display: flex;
+        }
+
+        /* ============ INTRO SCENE - BEDROOM ============ */
+        #intro-scene {
+            background: linear-gradient(180deg, #1a1a3e 0%, #2d2d5a 100%);
+        }
+
+        .bedroom {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .moon {
+            position: absolute;
+            top: 40px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            background: #fffacd;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #fffacd;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star-bg {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .window {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            width: 150px;
+            height: 200px;
+            background: linear-gradient(180deg, #1a1a4e 0%, #2d2d6a 100%);
+            border: 15px solid #8B4513;
+            border-radius: 10px;
+        }
+
+        .bed {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 200px;
+        }
+
+        .mattress {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, #f5e6d3 0%, #e8d4c0 100%);
+            border-radius: 10px;
+        }
+
+        .blanket {
+            position: absolute;
+            bottom: 60px;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg, #87CEEB 0%, #6BB3D9 100%);
+            border-radius: 20px 20px 10px 10px;
+        }
+
+        .pillow {
+            position: absolute;
+            bottom: 130px;
+            left: 50px;
+            width: 150px;
+            height: 60px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1);
+        }
+
+        .child {
+            position: absolute;
+            bottom: 100px;
+            left: 80px;
+        }
+
+        .child-head {
+            width: 70px;
+            height: 70px;
+            background: #fdbf6f;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .child-hair {
+            position: absolute;
+            top: -5px;
+            left: 5px;
+            width: 60px;
+            height: 40px;
+            background: #4a3728;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .child-eyes {
+            position: absolute;
+            top: 30px;
+            left: 15px;
+            width: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .child-eye {
+            width: 8px;
+            height: 3px;
+            background: #333;
+            border-radius: 5px;
+        }
+
+        .child-cheek {
+            position: absolute;
+            top: 40px;
+            width: 12px;
+            height: 8px;
+            background: #ffb6c1;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+
+        .child-cheek.left { left: 8px; }
+        .child-cheek.right { right: 8px; }
+
+        .child-mouth {
+            position: absolute;
+            top: 48px;
+            left: 28px;
+            width: 15px;
+            height: 8px;
+            border-bottom: 3px solid #333;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .child-arm {
+            position: absolute;
+            top: 60px;
+            right: -30px;
+            width: 50px;
+            height: 20px;
+            background: #fdbf6f;
+            border-radius: 10px;
+            transform-origin: left center;
+        }
+
+        /* ============ ZEBRA ============ */
+        .zebra {
+            position: absolute;
+            transition: all 1s ease;
+        }
+
+        .zebra-body {
+            width: 60px;
+            height: 40px;
+            background: white;
+            border-radius: 20px;
+            position: relative;
+            background: repeating-linear-gradient(
+                90deg,
+                white 0px,
+                white 6px,
+                #333 6px,
+                #333 12px
+            );
+        }
+
+        .zebra-head {
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            width: 35px;
+            height: 30px;
+            background: white;
+            border-radius: 15px 20px 10px 10px;
+            background: repeating-linear-gradient(
+                45deg,
+                white 0px,
+                white 4px,
+                #333 4px,
+                #333 8px
+            );
+        }
+
+        .zebra-snout {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 15px;
+            background: #fdbf6f;
+            border-radius: 10px;
+        }
+
+        .zebra-eye {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+        }
+
+        .zebra-eye.closed {
+            height: 2px;
+            top: 12px;
+            border-radius: 2px;
+        }
+
+        .zebra-ear {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 15px;
+            background: white;
+            border-radius: 5px 5px 0 0;
+            border: 2px solid #333;
+        }
+
+        .zebra-ear.left { left: 5px; transform: rotate(-10deg); }
+        .zebra-ear.right { right: 5px; transform: rotate(10deg); }
+
+        .zebra-mane {
+            position: absolute;
+            top: -8px;
+            left: 5px;
+            width: 30px;
+            height: 12px;
+            background: #333;
+            border-radius: 5px;
+        }
+
+        .zebra-legs {
+            position: absolute;
+            bottom: -15px;
+            left: 5px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .zebra-leg {
+            width: 8px;
+            height: 20px;
+            background: white;
+            border-radius: 4px;
+            border: 2px solid #333;
+        }
+
+        .zebra-tail {
+            position: absolute;
+            left: -15px;
+            top: 10px;
+            width: 20px;
+            height: 5px;
+            background: #333;
+            border-radius: 5px;
+            transform-origin: right center;
+        }
+
+        .zebra.in-bed {
+            bottom: 120px;
+            left: calc(50% + 50px);
+            transform: rotate(-10deg);
+        }
+
+        /* Zzz animation */
+        .zzz {
+            position: absolute;
+            top: -40px;
+            right: 0;
             font-size: 1.5rem;
-            opacity: 0.3;
-            transition: all 0.3s;
+            color: white;
+            opacity: 0;
+            animation: zzzFloat 2s infinite;
         }
 
-        .star.earned {
-            opacity: 1;
-            animation: starPop 0.5s ease;
+        .zzz:nth-child(2) { animation-delay: 0.5s; right: 20px; }
+        .zzz:nth-child(3) { animation-delay: 1s; right: 40px; }
+
+        @keyframes zzzFloat {
+            0% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-30px); }
         }
 
-        @keyframes starPop {
-            0% { transform: scale(0); }
-            50% { transform: scale(1.5); }
-            100% { transform: scale(1); }
+        /* ============ FALLING SCENE ============ */
+        #falling-scene {
+            background: linear-gradient(180deg, #1a1a2e 0%, #0a0a15 100%);
+        }
+
+        .falling-zebra {
+            animation: falling 4s ease-in forwards;
+        }
+
+        @keyframes falling {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(30vh) rotate(720deg); }
+        }
+
+        .dark-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: particleUp 2s linear infinite;
+        }
+
+        @keyframes particleUp {
+            0% { transform: translateY(100vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        /* ============ LANDING SCENE ============ */
+        #landing-scene {
+            background: linear-gradient(180deg, #0a0a15 0%, #1a1a2e 100%);
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(180deg, #2d2d5a 0%, #1a1a3e 100%);
+        }
+
+        .landed-zebra {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tear {
+            position: absolute;
+            top: 15px;
+            left: 5px;
+            width: 6px;
+            height: 10px;
+            background: #87CEEB;
+            border-radius: 50% 50% 50% 50%;
+            animation: tearDrop 2s infinite;
+        }
+
+        @keyframes tearDrop {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+
+        .light-beam {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255,255,200,0.3) 0%, transparent 100%);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+            opacity: 0;
+            animation: lightReveal 2s ease 1s forwards;
+        }
+
+        @keyframes lightReveal {
+            to { opacity: 1; }
+        }
+
+        .stairs-preview {
+            position: absolute;
+            bottom: 100px;
+            right: 20%;
+            opacity: 0;
+            animation: stairsReveal 1s ease 2s forwards;
+        }
+
+        @keyframes stairsReveal {
+            to { opacity: 1; }
+        }
+
+        .stair-step {
+            width: 80px;
+            height: 20px;
+            background: linear-gradient(180deg, #8B7355 0%, #6B5344 100%);
+            margin-top: -5px;
+            margin-left: 20px;
+            border-radius: 3px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .story-text {
+            position: absolute;
+            bottom: 250px;
+            text-align: center;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0;
+            max-width: 80%;
+            line-height: 1.6;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .story-text.show {
+            animation: fadeInText 1s ease forwards;
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+
+        /* ============ GAME SCENE ============ */
+        #game-scene {
+            background: linear-gradient(180deg, #1a1a3e 0%, #2d2d5a 50%, #3d3d7a 100%);
         }
 
         .game-container {
-            background: rgba(255,255,255,0.95);
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-view {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .current-platform {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            max-width: 800px;
+            height: 150px;
+            background: linear-gradient(180deg, #4a4a8a 0%, #3a3a6a 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 10px;
+        }
+
+        .obstacle {
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(180deg, #ff6b6b 0%, #ee5a5a 100%);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .obstacle:hover {
+            transform: scale(1.1);
+        }
+
+        .obstacle.solved {
+            background: linear-gradient(180deg, #4ecdc4 0%, #44b8b0 100%);
+            cursor: default;
+        }
+
+        .obstacle.solved::after {
+            content: '✓';
+            font-size: 1.5rem;
+        }
+
+        .game-zebra {
+            position: absolute;
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.5s ease;
+            z-index: 100;
+        }
+
+        .stairs-left, .stairs-right {
+            position: absolute;
+            bottom: 180px;
+        }
+
+        .stairs-left {
+            left: 5%;
+            opacity: 0.5;
+        }
+
+        .stairs-right {
+            right: 5%;
+        }
+
+        .level-indicator {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 15px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .level-indicator h2 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .level-indicator p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .progress-stairs {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 5px;
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 25px;
+            background: #444;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .progress-step.current {
+            background: #f9ca24;
+            transform: scale(1.2);
+        }
+
+        .progress-step.completed {
+            background: #4ecdc4;
+        }
+
+        .child-waiting {
+            position: absolute;
+            top: 20px;
+            right: 60px;
+            opacity: 0.7;
+            transform: scale(0.8);
+        }
+
+        /* ============ MATH MODAL ============ */
+        .math-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .math-modal.active {
+            display: flex;
+        }
+
+        .math-card {
+            background: white;
             border-radius: 30px;
             padding: 40px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
             text-align: center;
-            max-width: 500px;
-            width: 100%;
+            max-width: 450px;
+            width: 90%;
+            animation: modalPop 0.3s ease;
         }
 
-        .difficulty-selector {
-            margin-bottom: 20px;
+        @keyframes modalPop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
         }
 
-        .difficulty-selector label {
-            font-size: 1.2rem;
+        .math-card h3 {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .math-question {
+            font-size: 3.5rem;
             color: #333;
-            margin-right: 10px;
-        }
-
-        .difficulty-selector select {
-            font-size: 1.2rem;
-            padding: 10px 20px;
-            border-radius: 15px;
-            border: 3px solid #667eea;
-            background: white;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .question {
-            font-size: 4rem;
-            color: #333;
-            margin: 30px 0;
+            margin: 20px 0;
             padding: 20px;
             background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
             border-radius: 20px;
         }
 
-        .question .operator {
-            color: #ff6b6b;
-            margin: 0 10px;
-        }
-
-        .answers {
+        .math-answers {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 15px;
             margin-top: 20px;
         }
 
-        .answer-btn {
+        .math-btn {
             font-size: 2rem;
             padding: 20px;
             border: none;
-            border-radius: 20px;
+            border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s;
             font-family: inherit;
@@ -152,65 +686,174 @@
             color: white;
         }
 
-        .answer-btn:nth-child(1) { background: linear-gradient(135deg, #f093fb, #f5576c); }
-        .answer-btn:nth-child(2) { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-        .answer-btn:nth-child(3) { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-        .answer-btn:nth-child(4) { background: linear-gradient(135deg, #fa709a, #fee140); }
+        .math-btn:nth-child(1) { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .math-btn:nth-child(2) { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .math-btn:nth-child(3) { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .math-btn:nth-child(4) { background: linear-gradient(135deg, #fa709a, #fee140); }
 
-        .answer-btn:hover {
-            transform: scale(1.1);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        .math-btn:hover {
+            transform: scale(1.05);
         }
 
-        .answer-btn:active {
-            transform: scale(0.95);
-        }
-
-        .answer-btn.correct {
-            animation: correctPulse 0.5s ease;
+        .math-btn.correct {
             background: linear-gradient(135deg, #00b09b, #96c93d) !important;
+            animation: correctPulse 0.5s ease;
         }
 
-        .answer-btn.wrong {
-            animation: shake 0.5s ease;
+        .math-btn.wrong {
             background: linear-gradient(135deg, #eb3349, #f45c43) !important;
+            animation: shake 0.5s ease;
         }
 
         @keyframes correctPulse {
-            0%, 100% { transform: scale(1); }
             50% { transform: scale(1.2); }
         }
 
         @keyframes shake {
-            0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-10px); }
             75% { transform: translateX(10px); }
         }
 
-        .feedback {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+        .encouragement {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* ============ VICTORY SCENE ============ */
+        #victory-scene {
+            background: linear-gradient(180deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .victory-content {
+            text-align: center;
+        }
+
+        .victory-content h1 {
             font-size: 3rem;
-            z-index: 1000;
-            pointer-events: none;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .reunion {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .reunion .child {
+            position: relative;
+            display: inline-block;
+        }
+
+        .reunion .zebra {
+            position: absolute;
+            right: -80px;
+            bottom: 0;
+        }
+
+        .hearts {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: heartsFloat 2s infinite;
+        }
+
+        @keyframes heartsFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+
+        .victory-message {
+            font-size: 1.5rem;
+            color: #333;
+            max-width: 500px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+
+        .play-again-btn {
+            font-size: 1.5rem;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .play-again-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ============ SKIP BUTTON ============ */
+        .skip-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .skip-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* ============ CONFETTI ============ */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            top: -20px;
+            z-index: 2000;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ============ NEXT BUTTON ============ */
+        .next-btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s;
             opacity: 0;
-            transition: opacity 0.3s;
+            animation: fadeIn 1s ease 2s forwards;
         }
 
-        .feedback.show {
-            opacity: 1;
-            animation: feedbackPop 1s ease forwards;
+        .next-btn:hover {
+            transform: translateX(-50%) scale(1.1);
         }
 
-        @keyframes feedbackPop {
-            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        @keyframes fadeIn {
+            to { opacity: 1; }
         }
 
-        .reward-overlay {
+        /* ============ LEVEL COMPLETE ============ */
+        .level-complete-overlay {
             position: fixed;
             top: 0;
             left: 0;
@@ -220,401 +863,558 @@
             display: none;
             justify-content: center;
             align-items: center;
-            z-index: 2000;
+            z-index: 1000;
         }
 
-        .reward-overlay.show {
+        .level-complete-overlay.active {
             display: flex;
         }
 
-        .reward-card {
+        .level-complete-card {
             background: white;
             border-radius: 30px;
             padding: 40px;
             text-align: center;
-            animation: rewardSlide 0.5s ease;
-            max-width: 400px;
+            animation: modalPop 0.5s ease;
         }
 
-        @keyframes rewardSlide {
-            0% { transform: scale(0) rotate(-10deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-
-        .reward-card h2 {
+        .level-complete-card h2 {
             font-size: 2rem;
             color: #333;
+            margin-bottom: 10px;
+        }
+
+        .level-complete-card .emoji {
+            font-size: 5rem;
+            margin: 20px 0;
+        }
+
+        .level-complete-card p {
+            font-size: 1.2rem;
+            color: #666;
             margin-bottom: 20px;
         }
 
-        .reward-image {
-            font-size: 8rem;
-            margin: 20px 0;
-            animation: rewardBounce 1s infinite;
-        }
-
-        @keyframes rewardBounce {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-20px) rotate(-5deg); }
-            75% { transform: translateY(-20px) rotate(5deg); }
-        }
-
-        .reward-card button {
-            font-size: 1.5rem;
+        .continue-btn {
+            font-size: 1.3rem;
             padding: 15px 40px;
             border: none;
             border-radius: 20px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
             color: white;
             cursor: pointer;
             font-family: inherit;
-            margin-top: 20px;
             transition: transform 0.3s;
         }
 
-        .reward-card button:hover {
+        .continue-btn:hover {
             transform: scale(1.1);
-        }
-
-        .confetti {
-            position: fixed;
-            width: 15px;
-            height: 15px;
-            top: -20px;
-            z-index: 1500;
-            animation: confettiFall linear forwards;
-        }
-
-        @keyframes confettiFall {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-        }
-
-        .mascot {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            font-size: 5rem;
-            animation: mascotFloat 3s ease-in-out infinite;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-
-        .mascot:hover {
-            transform: scale(1.2);
-        }
-
-        @keyframes mascotFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .streak-indicator {
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #ff6b6b;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 15px;
-            font-size: 1rem;
-            white-space: nowrap;
-        }
-
-        .game-container {
-            position: relative;
-        }
-
-        .floating-emoji {
-            position: fixed;
-            font-size: 3rem;
-            pointer-events: none;
-            animation: floatUp 2s ease forwards;
-            z-index: 1000;
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
-        }
-
-        .mode-selector {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .mode-btn {
-            padding: 10px 20px;
-            border: 3px solid #667eea;
-            border-radius: 15px;
-            background: white;
-            font-size: 1.1rem;
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-
-        .mode-btn.active {
-            background: #667eea;
-            color: white;
-        }
-
-        .mode-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 20px;
-            background: #e0e0e0;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #43e97b, #38f9d7);
-            border-radius: 10px;
-            transition: width 0.5s ease;
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>🌟 Rekenpret! 🌟</h1>
-    </div>
+    <!-- INTRO SCENE -->
+    <div class="scene active" id="intro-scene">
+        <div class="bedroom">
+            <div class="stars" id="stars-container"></div>
 
-    <div class="score-board">
-        <div class="score-item">
-            <span>Score</span>
-            <div class="value" id="score">0</div>
-        </div>
-        <div class="score-item">
-            <span>Sterren</span>
-            <div class="stars-container" id="stars">
-                <span class="star">⭐</span>
-                <span class="star">⭐</span>
-                <span class="star">⭐</span>
-                <span class="star">⭐</span>
-                <span class="star">⭐</span>
+            <div class="window">
+                <div class="moon"></div>
+            </div>
+
+            <div class="bed">
+                <div class="pillow"></div>
+                <div class="blanket"></div>
+                <div class="mattress"></div>
+
+                <div class="child">
+                    <div class="child-head">
+                        <div class="child-hair"></div>
+                        <div class="child-eyes">
+                            <div class="child-eye"></div>
+                            <div class="child-eye"></div>
+                        </div>
+                        <div class="child-cheek left"></div>
+                        <div class="child-cheek right"></div>
+                        <div class="child-mouth"></div>
+                    </div>
+                    <div class="child-arm" id="child-arm"></div>
+                    <span class="zzz">Z</span>
+                    <span class="zzz">z</span>
+                    <span class="zzz">z</span>
+                </div>
+
+                <div class="zebra in-bed" id="intro-zebra">
+                    <div class="zebra-body">
+                        <div class="zebra-head">
+                            <div class="zebra-ear left"></div>
+                            <div class="zebra-ear right"></div>
+                            <div class="zebra-mane"></div>
+                            <div class="zebra-eye closed"></div>
+                            <div class="zebra-snout"></div>
+                        </div>
+                        <div class="zebra-tail"></div>
+                        <div class="zebra-legs">
+                            <div class="zebra-leg"></div>
+                            <div class="zebra-leg"></div>
+                            <div class="zebra-leg"></div>
+                            <div class="zebra-leg"></div>
+                        </div>
+                    </div>
+                    <span class="zzz">Z</span>
+                    <span class="zzz">z</span>
+                    <span class="zzz">z</span>
+                </div>
+            </div>
+
+            <div class="story-text" id="intro-text">
+                Dit is <strong>Zippo</strong>, een klein zebra knuffeltje.<br>
+                Elke nacht slaapt hij veilig in de armpjes van zijn beste vriendje.
             </div>
         </div>
-        <div class="score-item">
-            <span>Reeks</span>
-            <div class="value" id="streak">0 🔥</div>
+        <button class="skip-btn" onclick="skipToGame()">Overslaan ▶</button>
+        <button class="next-btn" id="intro-next" onclick="startFalling()">Verder...</button>
+    </div>
+
+    <!-- FALLING SCENE -->
+    <div class="scene" id="falling-scene">
+        <div class="dark-particles" id="particles-container"></div>
+
+        <div class="zebra falling-zebra" id="falling-zebra">
+            <div class="zebra-body">
+                <div class="zebra-head">
+                    <div class="zebra-ear left"></div>
+                    <div class="zebra-ear right"></div>
+                    <div class="zebra-mane"></div>
+                    <div class="zebra-eye"></div>
+                    <div class="zebra-snout"></div>
+                </div>
+                <div class="zebra-tail"></div>
+                <div class="zebra-legs">
+                    <div class="zebra-leg"></div>
+                    <div class="zebra-leg"></div>
+                    <div class="zebra-leg"></div>
+                    <div class="zebra-leg"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-text" id="falling-text" style="bottom: 100px;">
+            Maar vannacht... glijdt Zippo uit de armpjes...<br>
+            en valt in een diep, donker gat!
+        </div>
+        <button class="skip-btn" onclick="skipToGame()">Overslaan ▶</button>
+    </div>
+
+    <!-- LANDING SCENE -->
+    <div class="scene" id="landing-scene">
+        <div class="light-beam"></div>
+
+        <div class="landed-zebra">
+            <div class="zebra-body">
+                <div class="zebra-head">
+                    <div class="zebra-ear left"></div>
+                    <div class="zebra-ear right"></div>
+                    <div class="zebra-mane"></div>
+                    <div class="zebra-eye"></div>
+                    <div class="tear"></div>
+                    <div class="zebra-snout"></div>
+                </div>
+                <div class="zebra-tail"></div>
+                <div class="zebra-legs">
+                    <div class="zebra-leg"></div>
+                    <div class="zebra-leg"></div>
+                    <div class="zebra-leg"></div>
+                    <div class="zebra-leg"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stairs-preview">
+            <div class="stair-step"></div>
+            <div class="stair-step"></div>
+            <div class="stair-step"></div>
+            <div class="stair-step"></div>
+            <div class="stair-step"></div>
+        </div>
+
+        <div class="ground"></div>
+
+        <div class="story-text" id="landing-text">
+            Zippo kijkt omhoog met een traantje...<br>
+            Hij ziet een trap! Misschien kan hij terug klimmen naar zijn vriendje!<br>
+            Maar eerst moet hij <strong>rekenpuzzels</strong> oplossen!
+        </div>
+
+        <button class="skip-btn" onclick="skipToGame()">Overslaan ▶</button>
+        <button class="next-btn" id="landing-next" onclick="startGame()">Help Zippo! 🦓</button>
+    </div>
+
+    <!-- GAME SCENE -->
+    <div class="scene" id="game-scene">
+        <div class="game-container">
+            <div class="level-indicator">
+                <h2 id="level-title">Platform 1</h2>
+                <p id="level-subtitle">Los 8 sommen op om verder te klimmen!</p>
+            </div>
+
+            <div class="progress-stairs" id="progress-stairs"></div>
+
+            <div class="child-waiting" id="child-waiting">
+                <div class="child-head" style="transform: scale(1.5);">
+                    <div class="child-hair"></div>
+                    <div class="child-eyes">
+                        <div class="child-eye" style="height: 8px; border-radius: 50%;"></div>
+                        <div class="child-eye" style="height: 8px; border-radius: 50%;"></div>
+                    </div>
+                    <div class="child-cheek left"></div>
+                    <div class="child-cheek right"></div>
+                </div>
+                <div style="text-align: center; color: white; margin-top: 10px; font-size: 0.9rem;">
+                    Kom terug<br>Zippo! 💭
+                </div>
+            </div>
+
+            <div class="game-zebra" id="game-zebra">
+                <div class="zebra-body">
+                    <div class="zebra-head">
+                        <div class="zebra-ear left"></div>
+                        <div class="zebra-ear right"></div>
+                        <div class="zebra-mane"></div>
+                        <div class="zebra-eye"></div>
+                        <div class="zebra-snout"></div>
+                    </div>
+                    <div class="zebra-tail"></div>
+                    <div class="zebra-legs">
+                        <div class="zebra-leg"></div>
+                        <div class="zebra-leg"></div>
+                        <div class="zebra-leg"></div>
+                        <div class="zebra-leg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="current-platform" id="obstacles-container"></div>
         </div>
     </div>
 
-    <div class="game-container">
-        <div class="streak-indicator" id="streak-indicator" style="display: none;">
-            🔥 Super! 🔥
-        </div>
-
-        <div class="progress-bar">
-            <div class="progress-fill" id="progress" style="width: 0%"></div>
-        </div>
-
-        <div class="mode-selector">
-            <button class="mode-btn active" data-mode="mix">➕➖ Mix</button>
-            <button class="mode-btn" data-mode="plus">➕ Optellen</button>
-            <button class="mode-btn" data-mode="minus">➖ Aftrekken</button>
-        </div>
-
-        <div class="difficulty-selector">
-            <label for="difficulty">Moeilijkheid:</label>
-            <select id="difficulty">
-                <option value="easy">😊 Makkelijk (tot 10)</option>
-                <option value="medium">😃 Gemiddeld (tot 20)</option>
-                <option value="hard">😎 Moeilijk (tot 50)</option>
-            </select>
-        </div>
-
-        <div class="question" id="question">
-            <span id="num1">5</span>
-            <span class="operator" id="operator">+</span>
-            <span id="num2">3</span>
-            <span>=</span>
-            <span>?</span>
-        </div>
-
-        <div class="answers" id="answers">
-            <button class="answer-btn">8</button>
-            <button class="answer-btn">6</button>
-            <button class="answer-btn">7</button>
-            <button class="answer-btn">9</button>
+    <!-- MATH MODAL -->
+    <div class="math-modal" id="math-modal">
+        <div class="math-card">
+            <h3>Help Zippo dit obstakel te overwinnen!</h3>
+            <div class="math-question" id="math-question">5 + 3 = ?</div>
+            <div class="math-answers" id="math-answers"></div>
+            <p class="encouragement" id="encouragement">Je kunt het! 💪</p>
         </div>
     </div>
 
-    <div class="feedback" id="feedback"></div>
-
-    <div class="reward-overlay" id="reward-overlay">
-        <div class="reward-card">
-            <h2 id="reward-title">Geweldig!</h2>
-            <div class="reward-image" id="reward-image">🦄</div>
-            <p id="reward-text">Je hebt 5 sterren verdiend!</p>
-            <button onclick="closeReward()">Verder spelen! 🎮</button>
+    <!-- LEVEL COMPLETE OVERLAY -->
+    <div class="level-complete-overlay" id="level-complete">
+        <div class="level-complete-card">
+            <h2 id="level-complete-title">Platform 1 gehaald!</h2>
+            <div class="emoji">🎉</div>
+            <p id="level-complete-text">Zippo klimt een trapje hoger!</p>
+            <button class="continue-btn" onclick="nextLevel()">Verder klimmen! 🦓</button>
         </div>
     </div>
 
-    <div class="mascot" id="mascot" title="Klik voor aanmoediging!">🐻</div>
+    <!-- VICTORY SCENE -->
+    <div class="scene" id="victory-scene">
+        <div class="victory-content">
+            <h1>🎉 Zippo is thuis! 🎉</h1>
+
+            <div class="reunion">
+                <div class="hearts">❤️ 💕 ❤️</div>
+                <div class="child" style="transform: scale(2);">
+                    <div class="child-head">
+                        <div class="child-hair"></div>
+                        <div class="child-eyes">
+                            <div class="child-eye" style="height: 8px; border-radius: 50%;"></div>
+                            <div class="child-eye" style="height: 8px; border-radius: 50%;"></div>
+                        </div>
+                        <div class="child-cheek left"></div>
+                        <div class="child-cheek right"></div>
+                        <div class="child-mouth" style="border-bottom: none; border-top: 3px solid #333; border-radius: 10px 10px 0 0;"></div>
+                    </div>
+                </div>
+                <div class="zebra" style="position: relative; display: inline-block; margin-left: 20px; transform: scale(1.5);">
+                    <div class="zebra-body">
+                        <div class="zebra-head">
+                            <div class="zebra-ear left"></div>
+                            <div class="zebra-ear right"></div>
+                            <div class="zebra-mane"></div>
+                            <div class="zebra-eye"></div>
+                            <div class="zebra-snout"></div>
+                        </div>
+                        <div class="zebra-tail"></div>
+                        <div class="zebra-legs">
+                            <div class="zebra-leg"></div>
+                            <div class="zebra-leg"></div>
+                            <div class="zebra-leg"></div>
+                            <div class="zebra-leg"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="victory-message">
+                Dankzij jouw rekenkunst is Zippo weer veilig bij zijn beste vriendje!<br>
+                Ze zullen voor altijd samen blijven. 💕
+            </p>
+
+            <button class="play-again-btn" onclick="restartGame()">Opnieuw spelen 🔄</button>
+        </div>
+    </div>
 
     <script>
-        // Game state
-        let score = 0;
-        let streak = 0;
+        // ============ GAME STATE ============
+        const TOTAL_LEVELS = 5;
+        const OBSTACLES_PER_LEVEL = 8;
+
+        let currentLevel = 1;
+        let solvedObstacles = 0;
+        let currentObstacleIndex = null;
         let correctAnswer = 0;
-        let questionsAnswered = 0;
-        let starsEarned = 0;
-        let mode = 'mix';
 
-        // Rewards
-        const rewards = [
-            { emoji: '🦄', text: 'Een magische eenhoorn!' },
-            { emoji: '🦋', text: 'Een prachtige vlinder!' },
-            { emoji: '🐬', text: 'Een vrolijke dolfijn!' },
-            { emoji: '🦁', text: 'Een dappere leeuw!' },
-            { emoji: '🐼', text: 'Een schattige panda!' },
-            { emoji: '🦊', text: 'Een slimme vos!' },
-            { emoji: '🐸', text: 'Een grappige kikker!' },
-            { emoji: '🦉', text: 'Een wijze uil!' },
-            { emoji: '🐙', text: 'Een coole octopus!' },
-            { emoji: '🦜', text: 'Een kleurrijke papegaai!' },
-            { emoji: '🌈', text: 'Een mooie regenboog!' },
-            { emoji: '🚀', text: 'Een snelle raket!' },
-            { emoji: '🎠', text: 'Een draaimolen!' },
-            { emoji: '🏰', text: 'Een sprookjeskasteel!' },
-            { emoji: '🎪', text: 'Het circus is in de stad!' }
+        const encouragements = [
+            "Je kunt het! 💪",
+            "Zippo gelooft in je! 🦓",
+            "Bijna bij zijn vriendje! ⭐",
+            "Super slim! 🧠",
+            "Ga zo door! 🌟"
         ];
 
-        const correctMessages = [
-            '🎉 Super!', '⭐ Geweldig!', '🌟 Fantastisch!', '💫 Wauw!',
-            '🎊 Knap!', '✨ Briljant!', '🏆 Kampioen!', '💪 Sterk!',
-            '🥳 Hoera!', '👏 Goed zo!'
-        ];
-
-        const mascots = ['🐻', '🐰', '🦊', '🐱', '🐶', '🐼', '🦁', '🐸'];
-        let currentMascot = 0;
-
-        // DOM elements
-        const scoreEl = document.getElementById('score');
-        const streakEl = document.getElementById('streak');
-        const starsEl = document.getElementById('stars');
-        const num1El = document.getElementById('num1');
-        const num2El = document.getElementById('num2');
-        const operatorEl = document.getElementById('operator');
-        const answersEl = document.getElementById('answers');
-        const feedbackEl = document.getElementById('feedback');
-        const progressEl = document.getElementById('progress');
-        const streakIndicator = document.getElementById('streak-indicator');
-        const difficultyEl = document.getElementById('difficulty');
-        const rewardOverlay = document.getElementById('reward-overlay');
-        const mascotEl = document.getElementById('mascot');
-
-        // Mode buttons
-        document.querySelectorAll('.mode-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                mode = btn.dataset.mode;
-                generateQuestion();
-            });
-        });
-
-        // Difficulty change
-        difficultyEl.addEventListener('change', generateQuestion);
-
-        // Mascot click
-        mascotEl.addEventListener('click', () => {
-            currentMascot = (currentMascot + 1) % mascots.length;
-            mascotEl.textContent = mascots[currentMascot];
-            showFloatingEmoji(mascotEl, '💖');
-        });
-
-        function getMaxNumber() {
-            const difficulty = difficultyEl.value;
-            if (difficulty === 'easy') return 10;
-            if (difficulty === 'medium') return 20;
-            return 50;
+        // ============ INTRO ANIMATIONS ============
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-bg';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
         }
 
-        function generateQuestion() {
-            const max = getMaxNumber();
-            let num1, num2, operator;
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 5 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                particle.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                container.appendChild(particle);
+            }
+        }
 
-            // Determine operator based on mode
-            if (mode === 'plus') {
-                operator = '+';
-            } else if (mode === 'minus') {
-                operator = '-';
-            } else {
-                operator = Math.random() < 0.5 ? '+' : '-';
+        // ============ SCENE TRANSITIONS ============
+        function showScene(sceneId) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById(sceneId).classList.add('active');
+        }
+
+        function startFalling() {
+            showScene('falling-scene');
+            document.getElementById('falling-text').classList.add('show');
+
+            setTimeout(() => {
+                showScene('landing-scene');
+                document.getElementById('landing-text').classList.add('show');
+            }, 5000);
+        }
+
+        function skipToGame() {
+            startGame();
+        }
+
+        function startGame() {
+            currentLevel = 1;
+            solvedObstacles = 0;
+            showScene('game-scene');
+            setupLevel();
+        }
+
+        // ============ GAME LOGIC ============
+        function setupLevel() {
+            solvedObstacles = 0;
+            document.getElementById('level-title').textContent = `Platform ${currentLevel}`;
+            document.getElementById('level-subtitle').textContent = `Los ${OBSTACLES_PER_LEVEL} sommen op om verder te klimmen!`;
+
+            // Create obstacles
+            const container = document.getElementById('obstacles-container');
+            container.innerHTML = '';
+
+            for (let i = 0; i < OBSTACLES_PER_LEVEL; i++) {
+                const obstacle = document.createElement('div');
+                obstacle.className = 'obstacle';
+                obstacle.textContent = '?';
+                obstacle.dataset.index = i;
+                obstacle.onclick = () => openMathModal(i);
+                container.appendChild(obstacle);
             }
 
-            if (operator === '+') {
-                num1 = Math.floor(Math.random() * (max / 2)) + 1;
-                num2 = Math.floor(Math.random() * (max / 2)) + 1;
+            // Update progress stairs
+            updateProgressStairs();
+
+            // Update child visibility based on level
+            const childWaiting = document.getElementById('child-waiting');
+            childWaiting.style.opacity = 0.3 + (currentLevel / TOTAL_LEVELS) * 0.7;
+        }
+
+        function updateProgressStairs() {
+            const container = document.getElementById('progress-stairs');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= TOTAL_LEVELS; i++) {
+                const step = document.createElement('div');
+                step.className = 'progress-step';
+                if (i < currentLevel) step.classList.add('completed');
+                if (i === currentLevel) step.classList.add('current');
+                step.textContent = i;
+                container.appendChild(step);
+            }
+        }
+
+        function openMathModal(index) {
+            const obstacles = document.querySelectorAll('.obstacle');
+            if (obstacles[index].classList.contains('solved')) return;
+
+            currentObstacleIndex = index;
+            generateMathQuestion();
+            document.getElementById('math-modal').classList.add('active');
+            document.getElementById('encouragement').textContent =
+                encouragements[Math.floor(Math.random() * encouragements.length)];
+        }
+
+        function generateMathQuestion() {
+            // Difficulty scales with level
+            const maxNum = 5 + (currentLevel * 3);
+            const isAddition = Math.random() < 0.5;
+
+            let num1, num2;
+
+            if (isAddition) {
+                num1 = Math.floor(Math.random() * maxNum) + 1;
+                num2 = Math.floor(Math.random() * maxNum) + 1;
                 correctAnswer = num1 + num2;
+                document.getElementById('math-question').textContent = `${num1} + ${num2} = ?`;
             } else {
-                num1 = Math.floor(Math.random() * max) + 1;
-                num2 = Math.floor(Math.random() * num1) + 1;
+                num1 = Math.floor(Math.random() * maxNum) + 5;
+                num2 = Math.floor(Math.random() * Math.min(num1, maxNum)) + 1;
                 correctAnswer = num1 - num2;
+                document.getElementById('math-question').textContent = `${num1} - ${num2} = ?`;
             }
 
-            num1El.textContent = num1;
-            num2El.textContent = num2;
-            operatorEl.textContent = operator;
-
-            // Generate answer options
+            // Generate answers
             const answers = [correctAnswer];
             while (answers.length < 4) {
-                let wrongAnswer = correctAnswer + Math.floor(Math.random() * 7) - 3;
-                if (wrongAnswer < 0) wrongAnswer = Math.abs(wrongAnswer);
-                if (!answers.includes(wrongAnswer) && wrongAnswer !== correctAnswer) {
-                    answers.push(wrongAnswer);
-                }
+                let wrong = correctAnswer + Math.floor(Math.random() * 7) - 3;
+                if (wrong < 0) wrong = Math.abs(wrong);
+                if (!answers.includes(wrong)) answers.push(wrong);
             }
-
-            // Shuffle answers
             answers.sort(() => Math.random() - 0.5);
 
-            // Update buttons
-            const buttons = answersEl.querySelectorAll('.answer-btn');
-            buttons.forEach((btn, i) => {
-                btn.textContent = answers[i];
-                btn.className = 'answer-btn';
-                btn.disabled = false;
+            // Create buttons
+            const container = document.getElementById('math-answers');
+            container.innerHTML = '';
+            answers.forEach(ans => {
+                const btn = document.createElement('button');
+                btn.className = 'math-btn';
+                btn.textContent = ans;
+                btn.onclick = () => checkAnswer(btn, ans);
+                container.appendChild(btn);
             });
         }
 
-        function showFeedback(isCorrect) {
-            if (isCorrect) {
-                feedbackEl.textContent = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+        function checkAnswer(btn, answer) {
+            const buttons = document.querySelectorAll('.math-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            if (answer === correctAnswer) {
+                btn.classList.add('correct');
+
+                setTimeout(() => {
+                    document.getElementById('math-modal').classList.remove('active');
+
+                    // Mark obstacle as solved
+                    const obstacles = document.querySelectorAll('.obstacle');
+                    obstacles[currentObstacleIndex].classList.add('solved');
+                    obstacles[currentObstacleIndex].textContent = '';
+
+                    solvedObstacles++;
+
+                    // Animate zebra
+                    const zebra = document.getElementById('game-zebra');
+                    zebra.style.transform = `translateX(-50%) translateY(-20px)`;
+                    setTimeout(() => {
+                        zebra.style.transform = `translateX(-50%)`;
+                    }, 300);
+
+                    // Check level complete
+                    if (solvedObstacles >= OBSTACLES_PER_LEVEL) {
+                        setTimeout(levelComplete, 500);
+                    }
+                }, 800);
             } else {
-                feedbackEl.textContent = '😢 Probeer opnieuw!';
+                btn.classList.add('wrong');
+
+                // Show correct answer
+                buttons.forEach(b => {
+                    if (parseInt(b.textContent) === correctAnswer) {
+                        setTimeout(() => b.classList.add('correct'), 500);
+                    }
+                });
+
+                setTimeout(() => {
+                    buttons.forEach(b => {
+                        b.disabled = false;
+                        b.classList.remove('wrong', 'correct');
+                    });
+                    generateMathQuestion();
+                }, 1500);
             }
-            feedbackEl.classList.add('show');
-            setTimeout(() => feedbackEl.classList.remove('show'), 1000);
         }
 
-        function showFloatingEmoji(element, emoji) {
-            const rect = element.getBoundingClientRect();
-            const floater = document.createElement('div');
-            floater.className = 'floating-emoji';
-            floater.textContent = emoji;
-            floater.style.left = rect.left + rect.width / 2 + 'px';
-            floater.style.top = rect.top + 'px';
-            document.body.appendChild(floater);
-            setTimeout(() => floater.remove(), 2000);
+        function levelComplete() {
+            createConfetti();
+
+            if (currentLevel >= TOTAL_LEVELS) {
+                // Victory!
+                setTimeout(() => {
+                    showScene('victory-scene');
+                    createConfetti();
+                }, 1000);
+            } else {
+                document.getElementById('level-complete-title').textContent = `Platform ${currentLevel} gehaald!`;
+                document.getElementById('level-complete-text').textContent =
+                    currentLevel === TOTAL_LEVELS - 1
+                        ? "Nog één platform! Zippo ziet zijn vriendje al!"
+                        : "Zippo klimt een trapje hoger!";
+                document.getElementById('level-complete').classList.add('active');
+            }
+        }
+
+        function nextLevel() {
+            document.getElementById('level-complete').classList.remove('active');
+            currentLevel++;
+            setupLevel();
+        }
+
+        function restartGame() {
+            currentLevel = 1;
+            solvedObstacles = 0;
+            showScene('intro-scene');
         }
 
         function createConfetti() {
             const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#fd79a8'];
-            for (let i = 0; i < 50; i++) {
+            for (let i = 0; i < 100; i++) {
                 setTimeout(() => {
                     const confetti = document.createElement('div');
                     confetti.className = 'confetti';
@@ -624,103 +1424,18 @@
                     confetti.style.borderRadius = Math.random() < 0.5 ? '50%' : '0';
                     document.body.appendChild(confetti);
                     setTimeout(() => confetti.remove(), 4000);
-                }, i * 50);
+                }, i * 30);
             }
         }
 
-        function updateStars() {
-            const stars = starsEl.querySelectorAll('.star');
-            stars.forEach((star, i) => {
-                if (i < starsEarned) {
-                    star.classList.add('earned');
-                } else {
-                    star.classList.remove('earned');
-                }
-            });
-        }
+        // ============ INITIALIZE ============
+        createStars();
+        createParticles();
 
-        function showReward() {
-            const reward = rewards[Math.floor(Math.random() * rewards.length)];
-            document.getElementById('reward-title').textContent = '🎉 Fantastisch! 🎉';
-            document.getElementById('reward-image').textContent = reward.emoji;
-            document.getElementById('reward-text').textContent = reward.text;
-            rewardOverlay.classList.add('show');
-            createConfetti();
-        }
-
-        function closeReward() {
-            rewardOverlay.classList.remove('show');
-            generateQuestion();
-        }
-
-        function handleAnswer(button, answer) {
-            const buttons = answersEl.querySelectorAll('.answer-btn');
-            buttons.forEach(btn => btn.disabled = true);
-
-            if (answer === correctAnswer) {
-                button.classList.add('correct');
-                score += 10 + streak * 2;
-                streak++;
-                questionsAnswered++;
-
-                scoreEl.textContent = score;
-                streakEl.textContent = streak + ' 🔥';
-
-                showFeedback(true);
-                showFloatingEmoji(button, '⭐');
-
-                // Update progress
-                const progress = (questionsAnswered % 5) * 20;
-                progressEl.style.width = progress + '%';
-
-                // Streak indicator
-                if (streak >= 3) {
-                    streakIndicator.style.display = 'block';
-                    streakIndicator.textContent = streak >= 5 ? '🔥 SUPER REEKS! 🔥' : '🔥 Goed bezig! 🔥';
-                }
-
-                // Award star every 5 correct answers
-                if (questionsAnswered % 5 === 0 && starsEarned < 5) {
-                    starsEarned++;
-                    updateStars();
-
-                    if (starsEarned === 5) {
-                        setTimeout(showReward, 500);
-                        starsEarned = 0;
-                        questionsAnswered = 0;
-                        setTimeout(updateStars, 3000);
-                        return;
-                    }
-                }
-
-                setTimeout(generateQuestion, 1000);
-            } else {
-                button.classList.add('wrong');
-                streak = 0;
-                streakEl.textContent = streak + ' 🔥';
-                streakIndicator.style.display = 'none';
-                showFeedback(false);
-
-                // Show correct answer
-                buttons.forEach(btn => {
-                    if (parseInt(btn.textContent) === correctAnswer) {
-                        setTimeout(() => btn.classList.add('correct'), 500);
-                    }
-                });
-
-                setTimeout(generateQuestion, 2000);
-            }
-        }
-
-        // Event listeners for answer buttons
-        answersEl.addEventListener('click', (e) => {
-            if (e.target.classList.contains('answer-btn') && !e.target.disabled) {
-                handleAnswer(e.target, parseInt(e.target.textContent));
-            }
-        });
-
-        // Initialize
-        generateQuestion();
+        // Show intro text after a moment
+        setTimeout(() => {
+            document.getElementById('intro-text').classList.add('show');
+        }, 1000);
     </script>
 </body>
 </html>
